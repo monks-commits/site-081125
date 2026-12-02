@@ -2027,5 +2027,32 @@ window.addEventListener("pageshow", (event) => {
 
 </script>
 
+<script>
+// VA Academy Afisha Entry 1 — independent, non-blocking placement view counter.
+(() => {
+  'use strict';
+  if(location.origin!=='https://vash-admin.com'||!['/afisha','/afisha/'].includes(location.pathname))return;
+  const params=new URLSearchParams(location.search);
+  const campaign=params.get('utm_campaign')||'',placement=params.get('utm_content')||'',source=params.get('utm_source')||'';
+  if(!/^VAC-CH-[0-9a-f]{32}$/.test(campaign)||!/^DST-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(placement)||!['facebook','telegram'].includes(source))return;
+  const target=(params.get('seance')||params.get('seance_id')||'').trim()||null;
+  const test=campaign==='VAC-CH-00000000000000000000000000000000'||params.get('va_test')==='1';
+  const key='va_academy_afisha_entry_v1:'+campaign+':'+placement+':'+(target||'general')+':'+(test?'test':'real');
+  let id,done=false,busy=false;
+  try{if(sessionStorage.getItem(key+':sent')==='1')return;id=sessionStorage.getItem(key);if(!id){id=crypto.randomUUID();sessionStorage.setItem(key,id);}}catch(_){try{id=crypto.randomUUID();}catch(_){return;}}
+  async function touch(){
+    if(done||busy||document.visibilityState!=='visible')return;
+    busy=true;
+    try{
+      const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/va_academy_afisha_touch_v1',{
+        method:'POST',headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY,'Content-Type':'application/json'},
+        body:JSON.stringify({p_view_id:id,p_campaign_id:campaign,p_placement_id:placement,p_source:source,p_target_seance:target,p_is_test:test}),keepalive:true
+      });
+      if(r.ok&&(await r.json())===true){done=true;try{sessionStorage.setItem(key+':sent','1');}catch(_){}}
+    }catch(_){/* Analytics never interrupts ticketing. */}finally{busy=false;}
+  }
+  document.addEventListener('visibilitychange',touch);window.addEventListener('pageshow',touch);void touch();
+})();
+</script>
 </body>
 </html>
