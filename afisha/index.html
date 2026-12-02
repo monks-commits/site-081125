@@ -1682,7 +1682,7 @@ async function boot(){
   }
 
   console.log("CLIENT CONFIG:", CLIENT_CONFIG);
-  console.log("VA STOREFRONT VENUE CANONICAL V3 active · Academy Start Cutoff 1");
+  console.log("VA STOREFRONT VENUE CANONICAL V3 active · Academy Start Cutoff 1 · Control Browser 1");
   if (DEMO_MODE) console.log("VA STOREFRONT DEMO 1 isolated mode active");
 
   // First populate native + Gateway venues/seances.
@@ -2033,10 +2033,25 @@ window.addEventListener("pageshow", (event) => {
   'use strict';
   if(location.origin!=='https://vash-admin.com'||!['/afisha','/afisha/'].includes(location.pathname))return;
   const params=new URLSearchParams(location.search);
+  const controlKey='va_academy_control_browser_v1';
+  let control=false;
+  try {
+    const command=params.get('va_control');
+    if(command==='on')localStorage.setItem(controlKey,'1');
+    if(command==='off')localStorage.removeItem(controlKey);
+    control=localStorage.getItem(controlKey)==='1';
+    if(command==='on'||command==='off'){
+      const cleanUrl=new URL(location.href);cleanUrl.searchParams.delete('va_control');history.replaceState(history.state,'',cleanUrl.href);
+    }
+  }catch(_){console.warn('VA: не вдалося зберегти режим контрольних відвідувань');}
+  if(control){
+    const tag=document.createElement('a');tag.textContent='VA · Контрольний режим ✓';tag.href='https://vash-admin.com/afisha?va_control=off';tag.title='Вимкнути контрольний режим афіші';
+    Object.assign(tag.style,{position:'fixed',bottom:'8px',right:'8px',zIndex:'10001',padding:'7px 10px',borderRadius:'8px',background:'#173c2c',color:'#fff',font:'12px Arial,sans-serif',textDecoration:'none'});document.body.appendChild(tag);
+  }
   const campaign=params.get('utm_campaign')||'',placement=params.get('utm_content')||'',source=params.get('utm_source')||'';
   if(!/^VAC-CH-[0-9a-f]{32}$/.test(campaign)||!/^DST-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(placement)||!['facebook','telegram'].includes(source))return;
   const target=(params.get('seance')||params.get('seance_id')||'').trim()||null;
-  const test=campaign==='VAC-CH-00000000000000000000000000000000'||params.get('va_test')==='1';
+  const test=control||campaign==='VAC-CH-00000000000000000000000000000000'||params.get('va_test')==='1';
   const key='va_academy_afisha_entry_v1:'+campaign+':'+placement+':'+(target||'general')+':'+(test?'test':'real');
   let id,done=false,busy=false;
   try{if(sessionStorage.getItem(key+':sent')==='1')return;id=sessionStorage.getItem(key);if(!id){id=crypto.randomUUID();sessionStorage.setItem(key,id);}}catch(_){try{id=crypto.randomUUID();}catch(_){return;}}
