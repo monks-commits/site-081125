@@ -368,4 +368,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentPr
 
 
 function t64OpenRulesLink(){if(location.hash==='#clubRules'){$('clubRules').open=true;$('clubRules').scrollIntoView({block:'start'});}}window.addEventListener('hashchange',t64OpenRulesLink);t64OpenRulesLink();
+</script><script>
+(()=>{
+const f=$('t63ProfileForm'), field=document.createElement('fieldset');field.innerHTML='<legend>Персональні пропозиції VA</legend><p class="fine">За вашим окремим дозволом VA може використовувати обрані жанри, музичні вподобання та стандартні уподобання дозвілля, днів і часу для добору пропозицій. Стать, вік, пошук компанії, приватні повідомлення та довільні тексти не використовуються. Це не згода на розсилку; її умови окремі. Дозвіл можна відкликати будь-коли.</p><label><input type="checkbox" id="crmConsentV7" disabled> Дозволяю використовувати ці вподобання для персональних пропозицій VA</label><button type="button" id="crmSaveV7" disabled>Зберегти дозвіл</button><p id="crmNoteV7" role="status" class="fine"></p>';
+f.after(field);const box=$('crmConsentV7'),btn=$('crmSaveV7'),note=$('crmNoteV7');let seq=0;
+async function refresh(){const n=++seq,s=memberSession;box.checked=false;box.disabled=btn.disabled=true;note.textContent='';if(!s||!currentProfile)return;try{const r=await call({action:'crm_consent',session:s});if(n!==seq||s!==memberSession)return;box.checked=!!r.allowed;box.disabled=btn.disabled=false;}catch(e){if(n===seq)note.textContent='Не вдалося завантажити дозвіл: '+e.message;}}
+btn.onclick=async()=>{const s=memberSession,n=++seq;btn.disabled=box.disabled=true;try{const r=await call({action:'crm_consent',session:s,allowed:box.checked});if(n!==seq||s!==memberSession)return;box.checked=!!r.allowed;note.textContent=r.allowed?'Дозвіл збережено.':'Дозвіл відкликано.';}catch(e){if(n===seq)note.textContent='Не збережено: '+e.message;}finally{if(n===seq&&s===memberSession)btn.disabled=box.disabled=false;}};
+window.addEventListener('club-profile-change',refresh);refresh();
+})();
 </script></body></html>
