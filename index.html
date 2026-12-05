@@ -1,321 +1,172 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <title>Ваш Адмін — цифрова система культурного майданчика</title>
-
-  <meta
-    name="description"
-    content="«Ваш Адмін» — цифрова система для культурних майданчиків, організаторів подій і команд, які працюють з глядачем, квитком, контентом та продажами."
-  >
-
-  <link rel="stylesheet" href="/styles.css" />
-
-  <style>
-    .home-wrap{
-      max-width:1300px;
-      margin:0 auto;
-      padding:20px 20px 72px;
-    }
-
-    .hero-image{
-      max-width:1300px;
-      margin:0 auto 48px;
-    }
-
-    .hero-image img{
-      display:block;
-      width:100%;
-      height:auto;
-    }
-
-    .home-section{
-      margin:0 auto 52px;
-    }
-
-    .home-section h2{
-      margin:0 0 16px;
-      font-size:clamp(30px,4vw,44px);
-      line-height:1.12;
-      color:#0f172a;
-    }
-
-    .home-lead{
-      max-width:980px;
-      margin:0 0 28px;
-      font-size:18px;
-      line-height:1.65;
-      color:#4b5563;
-    }
-
-    /* ===== ДЛЯ КОГО ===== */
-
-    .audience-box{
-      padding:30px;
-      border:1px solid #dde4ec;
-      border-radius:22px;
-      background:#fff;
-      box-shadow:0 10px 28px rgba(15,23,42,.06);
-    }
-
-    .audience-list{
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:14px;
-      margin:0;
-      padding:0;
-      list-style:none;
-    }
-
-    .audience-list li{
-      position:relative;
-      padding:16px 18px 16px 44px;
-      border:1px solid #e1e7ee;
-      border-radius:14px;
-      background:#f8fafc;
-      line-height:1.55;
-      color:#334155;
-    }
-
-    .audience-list li::before{
-      content:"✓";
-      position:absolute;
-      left:17px;
-      top:15px;
-      font-weight:900;
-      color:#8a6a13;
-    }
-
-    /* ===== ВАРІАНТИ ВИКОРИСТАННЯ ===== */
-
-    .usage-section{
-      padding:32px;
-      border-radius:24px;
-      background:#0b1f38;
-      color:#fff;
-    }
-
-    .usage-section h2{
-      color:#fff;
-    }
-
-    .usage-section .home-lead{
-      color:#d2dce8;
-    }
-
-    .usage-grid{
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:18px;
-    }
-
-    @media (min-width:801px) and (max-width:1050px){
-      .usage-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
-      .usage-card:last-child{grid-column:1/-1;}
-    }
-
-    .usage-card{
-      padding:24px;
-      border:1px solid rgba(255,255,255,.14);
-      border-radius:18px;
-      background:rgba(255,255,255,.055);
-    }
-
-    .usage-card h3{
-      margin:0 0 12px;
-      font-size:24px;
-      line-height:1.2;
-      color:#fff;
-    }
-
-    .usage-card p{
-      margin:0;
-      line-height:1.65;
-      color:#d7e0eb;
-    }
-
-    /* ===== CTA ===== */
-
-    .home-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:14px;
-      margin-top:28px;
-    }
-
-    .home-btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      min-height:48px;
-      padding:0 20px;
-      border:1px solid #111827;
-      border-radius:12px;
-      background:#fff;
-      color:#111827;
-      text-decoration:none;
-      font-weight:800;
-    }
-
-    .home-btn.primary{
-      background:#111827;
-      color:#fff;
-    }
-
-    .home-cta{
-      margin-top:6px;
-      text-align:center;
-    }
-
-    .home-cta p{
-      max-width:820px;
-      margin:0 auto;
-      color:#64748b;
-      line-height:1.6;
-    }
-
-    .home-cta .home-actions{
-      justify-content:center;
-    }
-
-    @media(max-width:800px){
-      .audience-list,
-      .usage-grid{
-        grid-template-columns:1fr;
-      }
-
-      .audience-box,
-      .usage-section{
-        padding:24px 20px;
-      }
-    }
-  </style>
-<link rel="stylesheet" href="/styles-va-locale.css"/></head>
-
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ваш Адмін — технології, продаж квитків, клуб</title>
+<meta name="description" content="Ваш Адмін: цифрові технології для культурних майданчиків, квитки на події та Клуб для поціновувачів культури." />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/styles-va-locale.css" />
+<style>
+#va-home { --va-ink:#33252b; --va-muted:#70645f; --va-gold:#b18c4f; --va-line:#e3dbcb; box-sizing:border-box; width:100%; max-width:1300px; padding:48px 24px 56px; margin:0 auto; color:var(--va-ink); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+#va-home *,#va-home *::before,#va-home *::after {box-sizing:border-box;}
+#va-home .va-entry-intro {text-align:center; margin:0 auto 36px; max-width:780px;}
+#va-home .va-entry-eyebrow {font-size:12px; letter-spacing:.16em; font-weight:750; text-transform:uppercase; color:#846331;}
+#va-home h1,#va-home h2 {font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.12; color:var(--va-ink);}
+#va-home h1 {font-size:clamp(44px,5.4vw,76px); margin:12px 0 15px;}
+#va-home .va-entry-intro p {font-size:19px; line-height:1.55; color:var(--va-muted); margin:0;}
+#va-home .va-entry-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:21px; margin:0; padding:0;}
+#va-home .va-entry-card {display:flex; flex-direction:column; min-width:0; margin:0; padding:0; border:1px solid var(--va-line); border-radius:17px; overflow:hidden; background:#fffdf8; color:var(--va-ink); text-decoration:none; box-shadow:0 5px 22px #36251509; transition:transform .18s ease,box-shadow .18s ease;}
+#va-home .va-entry-card:hover {transform:translateY(-4px); box-shadow:0 12px 25px #36251518;}
+#va-home .va-entry-card:focus-visible {outline:3px solid #967033; outline-offset:4px;}
+#va-home .va-entry-visual {height:190px; display:grid; place-items:center; color:#f0d7a2; position:relative; overflow:hidden; border-bottom:3px solid var(--va-gold); background:radial-gradient(ellipse at 50% 65%,#526173,#263443 75%);}
+#va-home .va-entry-ticket .va-entry-visual {background:radial-gradient(ellipse at 50% 65%,#885161,#4d2938 75%);}
+#va-home .va-entry-club .va-entry-visual {background:radial-gradient(ellipse at 50% 65%,#80613d,#44332a 75%);}
+#va-home .va-entry-visual svg {width:154px; height:126px; stroke:currentColor; fill:none; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round;}
+#va-home .va-entry-content {padding:25px 25px 26px; display:flex; flex:1; flex-direction:column; gap:9px;}
+#va-home .va-entry-kicker {color:#846331; font-weight:750; letter-spacing:.10em; text-transform:uppercase; font-size:11px;}
+#va-home h2 {font-size:clamp(27px,2.5vw,35px); margin:0;}
+#va-home .va-entry-content p {font-size:15px; line-height:1.55; color:var(--va-muted); margin:3px 0 12px;}
+#va-home .va-entry-cta {display:flex; justify-content:space-between; align-items:center; gap:8px; border-top:1px solid var(--va-line); padding-top:17px; margin-top:auto; color:#4d2938; font-weight:750; font-size:15px;}
+#va-home .va-entry-cta span {font-size:22px; line-height:1;}
+@media(max-width:1000px) {#va-home .va-entry-cards {gap:14px;} #va-home .va-entry-content {padding:22px 16px;} #va-home .va-entry-visual {height:165px;}}
+@media(max-width:760px) {#va-home {padding:32px 18px 36px;} #va-home .va-entry-intro {margin-bottom:25px;} #va-home .va-entry-intro p {font-size:16px;} #va-home .va-entry-cards {grid-template-columns:1fr; gap:16px;} #va-home .va-entry-visual {height:145px;} #va-home .va-entry-content {padding:22px;} #va-home .va-entry-visual svg {height:108px;}}
+@media(prefers-reduced-motion:reduce) {#va-home .va-entry-card {transition:none;} #va-home .va-entry-card:hover {transform:none;}}
+</style>
+</head>
 <body>
-
-  <div id="site-header"></div>
-
-  <main class="main">
-    <div class="home-wrap">
-
-      <div class="hero-image">
-        <img
-          src="/images/VA-site2.png" 
-          alt="Ваш Адмін — єдина цифрова система культурного майданчика"
-        >
-      </div>
-
-
-      <section class="home-section audience-box">
-        <h2>Для кого створено «Ваш Адмін»</h2>
-
-        <p class="home-lead">
-          <strong>«Ваш Адмін» — цифрова система для культурних майданчиків,
-          організаторів подій і команд, які працюють з глядачем, квитком,
-          контентом та продажами.</strong>
-        </p>
-
-        <p class="home-lead">
-          Система може бути корисною:
-        </p>
-
-        <ul class="audience-list">
-          <li>театрам і філармоніям;</li>
-
-          <li>
-            концертним залам, палацам культури, клубним
-            та іншим подієвим майданчикам;
-          </li>
-
-          <li>
-            організаторам, продюсерам і гастрольним компаніям;
-          </li>
-
-          <li>
-            майданчикам, які вже мають власний квитковий контур
-            або працюють із зовнішніми квитковими операторами;
-          </li>
-
-          <li>
-            спортивним установам і майданчикам;
-          </li>
-
-          <li>
-            закладам ресторанного господарства,
-            які працюють із бронюванням столиків і місць.
-          </li>
-        </ul>
-      </section>
-
-
-      <section class="home-section usage-section">
-        <h2>Варіанти використання</h2>
-
-        <p class="home-lead">
-          <strong>
-            Систему можна використовувати в тій комплектації,
-            яка потрібна конкретному майданчику або організатору.
-          </strong>
-        </p>
-
-        <div class="usage-grid">
-
-          <article class="usage-card">
-            <h3>Повний комплекс VA</h3>
-
-            <p>
-              Єдине цифрове середовище: квитковий контур,
-              онлайн-продаж, каса, квитковий відділ,
-              контроль входу, клієнтська база, маркетинг,
-              контент, комунікації, звітність
-              та управлінські інструменти.
-            </p>
-          </article>
-
-          <article class="usage-card">
-            <h3>Окремі модулі</h3>
-
-            <p>
-              Можна впровадити лише ті частини системи,
-              які потрібні зараз, а інші додавати пізніше.
-            </p>
-          </article>
-
-          <article class="usage-card">
-            <h3>VA з технічним супроводом</h3>
-
-            <p>
-              Майданчик або організатор користується VA без потреби
-              самостійно підтримувати технічну частину. Налаштування,
-              супровід і розвиток можуть виконуватися централізовано.
-            </p>
-          </article>
-
-        </div>
-      </section>
-
-
-      <section class="home-cta">
-        <p>
-          Детальніше про склад системи та роботу окремих модулів —
-          у розділі «Система». Робочий цикл можна пройти у DEMO.
-        </p>
-
-        <div class="home-actions">
-          <a class="home-btn primary" href="/platform/">Переглянути систему</a>
-          <a class="home-btn" href="/platform/demo.html">Відкрити DEMO</a>
-        </div>
-      </section>
-
+<div id="site-header"></div>
+<main class="main" id="va-home">
+ <section class="va-entry-intro">
+  <div class="va-entry-eyebrow">
+   Технології · Квитки · Клуб
+  </div>
+  <h1>
+   Ваш Адмін
+  </h1>
+  <p>
+   Технології для культурних майданчиків. Квитки на події. Клуб для тих, хто любить мистецтво.
+  </p>
+ </section>
+ <section aria-label="Напрями Ваш Адмін" class="va-entry-cards">
+  <a class="va-entry-card va-entry-tech" href="/platform/">
+   <div class="va-entry-visual">
+    <svg aria-hidden="true" viewbox="0 0 160 132">
+     <rect height="57" rx="5" width="76" x="42" y="35">
+     </rect>
+     <path d="M50 45H110M70 104H90M80 92V104M57 83H103M56 73L68 61L80 70L100 51M94 51H100V58M22 24H42V35M118 35V24H138M22 106H42V92M118 92V106H138">
+     </path>
+     <circle cx="16" cy="24" r="6">
+     </circle>
+     <circle cx="144" cy="24" r="6">
+     </circle>
+     <circle cx="16" cy="106" r="6">
+     </circle>
+     <circle cx="144" cy="106" r="6">
+     </circle>
+     <path d="M80 12V24M80 108V120">
+     </path>
+     <circle cx="80" cy="8" r="4">
+     </circle>
+     <circle cx="80" cy="124" r="4">
+     </circle>
+    </svg>
+   </div>
+   <div class="va-entry-content">
+    <span class="va-entry-kicker">
+     Для майданчиків та організаторів
+    </span>
+    <h2>
+     Технології
+    </h2>
+    <p>
+     Квиткова система, маркетинг, робота з аудиторією та цифрові інструменти керування подіями.
+    </p>
+    <div class="va-entry-cta">
+     Переглянути систему
+     <span aria-hidden="true">
+      →
+     </span>
     </div>
-  </main>
+   </div>
+  </a>
+  <a class="va-entry-card va-entry-ticket" href="/afisha">
+   <div class="va-entry-visual">
+    <svg aria-hidden="true" viewbox="0 0 160 132">
+     <g transform="rotate(-13 80 66)">
+      <path d="M19 39H141V55Q125 55 125 66Q125 77 141 77V93H19V77Q35 77 35 66Q35 55 19 55Z">
+      </path>
+      <path d="M105 40V48M105 55V62M105 69V76M105 83V92M47 57H87M47 66H76M47 75H87">
+      </path>
+      <path d="M113 55H118M113 78H118">
+      </path>
+     </g>
+     <path d="M28 20L38 28M24 35H14M134 105L143 113M132 118V125">
+     </path>
+    </svg>
+   </div>
+   <div class="va-entry-content">
+    <span class="va-entry-kicker">
+     Для глядачів
+    </span>
+    <h2>
+     Продаж квитків
+    </h2>
+    <p>
+     Афіша, вибір вистави та місць у залі, онлайн-оплата й електронний квиток.
+    </p>
+    <div class="va-entry-cta">
+     Перейти до афіші
+     <span aria-hidden="true">
+      →
+     </span>
+    </div>
+   </div>
+  </a>
+  <a class="va-entry-card va-entry-club" href="/club/">
+   <div class="va-entry-visual">
+    <svg aria-hidden="true" viewbox="0 0 160 132">
+     <path d="M12 15Q80 3 148 15V111M12 15V111M12 15Q33 48 27 96L12 111M148 15Q127 48 133 96L148 111M20 111H140">
+     </path>
+     <g transform="rotate(-12 63 54)">
+      <path d="M38 32Q62 40 86 32L82 57Q74 79 62 79Q50 78 42 57Z">
+      </path>
+      <path d="M46 45Q51 41 56 45M66 45Q72 41 77 45M50 57Q62 72 75 57">
+      </path>
+     </g>
+     <g transform="rotate(13 105 62)">
+      <path d="M84 43Q105 50 126 43L123 66Q114 86 105 86Q95 85 88 66Z">
+      </path>
+      <path d="M92 55Q97 51 101 55M109 55Q114 51 119 55M96 72Q105 61 114 72">
+      </path>
+     </g>
+     <path d="M49 100Q64 93 80 105Q96 93 111 100M80 105V110">
+     </path>
+    </svg>
+   </div>
+   <div class="va-entry-content">
+    <span class="va-entry-kicker">
+     Для поціновувачів культури
+    </span>
+    <h2>
+     Клуб «Ваш Адмін»
+    </h2>
+    <p>
+     Театр. Музика. Події. Спілкування. Культурний журнал, клубні привілеї та нові знайомства.
+    </p>
+    <div class="va-entry-cta">
+     Завітати до Клубу
+     <span aria-hidden="true">
+      →
+     </span>
+    </div>
+   </div>
+  </a>
+ </section>
+</main>
 
-  <div id="site-footer"></div>
-
-  <script src="/scripts/include.js"></script>
-
-<script src="/scripts/va-lang-switch.js" defer></script></body>
+<div id="site-footer"></div>
+<script src="/scripts/include.js"></script>
+<script src="/scripts/va-lang-switch.js" defer></script>
+</body>
 </html>
