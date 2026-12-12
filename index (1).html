@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ваш Адмін — технології, квитковий сервіс, клуб</title>
+<meta name="description" content="Ваш Адмін: цифрові технології для бізнесу, квитковий сервіс та культурний Клуб «Ваш Адмін»." />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/styles-va-locale.css" />
+<style>
+#va-home { --va-ink:#33252b; --va-muted:#70645f; --va-gold:#b18c4f; --va-line:#e3dbcb; box-sizing:border-box; width:100%; max-width:1300px; padding:48px 24px 56px; margin:0 auto; color:var(--va-ink); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+#va-home *,#va-home *::before,#va-home *::after {box-sizing:border-box;}
+#va-home .va-entry-intro {text-align:center; margin:0 auto 36px; max-width:780px;}
+#va-home .va-entry-eyebrow {font-size:12px; letter-spacing:.16em; font-weight:750; text-transform:uppercase; color:#846331;}
+#va-home h1,#va-home h2 {font-family:Georgia,"Times New Roman",serif; font-weight:400; line-height:1.12; color:var(--va-ink);}
+#va-home h1 {font-size:clamp(44px,5.4vw,76px); margin:12px 0 15px;}
+#va-home .va-entry-intro p {font-size:19px; line-height:1.55; color:var(--va-muted); margin:0;}
+#va-home .va-entry-cards {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:21px; margin:0; padding:0;}
+#va-home .va-entry-card {display:flex; flex-direction:column; min-width:0; margin:0; padding:0; border:1px solid var(--va-line); border-radius:17px; overflow:hidden; background:#fffdf8; color:var(--va-ink); text-decoration:none; box-shadow:0 5px 22px #36251509; transition:transform .18s ease,box-shadow .18s ease;}
+#va-home .va-entry-card:hover {transform:translateY(-4px); box-shadow:0 12px 25px #36251518;}
+#va-home .va-entry-card:focus-visible {outline:3px solid #967033; outline-offset:4px;}
+#va-home .va-entry-visual {height:190px; display:grid; place-items:center; color:#f0d7a2; position:relative; overflow:hidden; border-bottom:3px solid var(--va-gold); background:radial-gradient(ellipse at 50% 65%,#526173,#263443 75%);}
+#va-home .va-entry-ticket .va-entry-visual {background:radial-gradient(ellipse at 50% 65%,#885161,#4d2938 75%);}
+#va-home .va-entry-club .va-entry-visual {background:radial-gradient(ellipse at 50% 65%,#80613d,#44332a 75%);}
+#va-home .va-entry-visual svg {width:154px; height:126px; stroke:currentColor; fill:none; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round;}
+#va-home .va-entry-content {padding:25px 25px 26px; display:flex; flex:1; flex-direction:column; gap:9px;}
+#va-home .va-entry-kicker {color:#846331; font-weight:750; letter-spacing:.10em; text-transform:uppercase; font-size:11px;}
+#va-home h2 {font-size:clamp(27px,2.5vw,35px); margin:0;}
+#va-home .va-entry-content p {font-size:15px; line-height:1.55; color:var(--va-muted); margin:3px 0 12px;}
+#va-home .va-entry-cta {display:flex; justify-content:space-between; align-items:center; gap:8px; border-top:1px solid var(--va-line); padding-top:17px; margin-top:auto; color:#4d2938; font-weight:750; font-size:15px;}
+#va-home .va-entry-cta span {font-size:22px; line-height:1; flex-shrink:0;}
+@media(max-width:1000px) {#va-home .va-entry-cards {gap:14px;} #va-home .va-entry-content {padding:22px 16px;} #va-home .va-entry-visual {height:165px;}}
+@media(max-width:760px) {#va-home {padding:32px 18px 36px;} #va-home .va-entry-intro {margin-bottom:25px;} #va-home .va-entry-intro p {font-size:16px;} #va-home .va-entry-cards {grid-template-columns:1fr; gap:16px;} #va-home .va-entry-visual {height:145px;} #va-home .va-entry-content {padding:22px;} #va-home .va-entry-visual svg {height:108px;}}
+@media(prefers-reduced-motion:reduce) {#va-home .va-entry-card {transition:none;} #va-home .va-entry-card:hover {transform:none;}}
+
+/* Only the common VA landing page uses this navigation. */
+#site-header[hidden] {display:none !important;}
+#va-main-header {box-sizing:border-box; background:#fff; border-bottom:2px solid #33252b; color:#33252b; width:100%; margin:0; padding:0;}
+#va-main-header *,#va-main-header *::before,#va-main-header *::after {box-sizing:border-box;}
+#va-main-header .va-main-bar {max-width:1300px; margin:0 auto; padding:15px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font:700 16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+#va-main-header a {text-decoration:none; color:#33252b;}
+#va-main-header .va-main-brand {font-size:24px; font-weight:800; white-space:nowrap; letter-spacing:.015em;}
+#va-main-header .va-main-links {display:flex; gap:8px 22px; align-items:center; flex-wrap:wrap; margin:0; padding:0;}
+#va-main-header .va-main-links a {display:inline-flex; align-items:center; min-height:44px; padding:6px 2px; font-size:16px; white-space:nowrap;}
+#va-main-header .va-main-links a:hover {color:#846331;}
+#va-main-header a:focus-visible {outline:2px solid #967033; outline-offset:3px; border-radius:4px;}
+@media(max-width:760px) {#va-main-header .va-main-bar {padding:12px 18px; gap:4px 12px;} #va-main-header .va-main-brand {font-size:21px;} #va-main-header .va-main-links {gap:6px 18px;} #va-main-header .va-main-links a {font-size:15px;}}
+</style>
+</head>
+<body>
+<!-- Keep the include.js target available for the shared loader; the legacy technology header is hidden on the common landing page only. -->
+<div id="site-header" hidden aria-hidden="true"></div>
+<header id="va-main-header" aria-label="Ваш Адмін">
+  <div class="va-main-bar">
+    <a class="va-main-brand" href="/" aria-label="Ваш Адмін — головна">ВАШ АДМІН</a>
+    <nav class="va-main-links" aria-label="Напрями Ваш Адмін">
+      <a href="/platform/functional-map.html">Технології</a>
+      <a href="/afisha">Квитковий сервіс</a>
+      <a href="/club/">Клуб</a>
+    </nav>
+  </div>
+</header>
+<main class="main" id="va-home">
+ <section class="va-entry-intro">
+  <div class="va-entry-eyebrow">
+   Технології · Квитки · Клуб
+  </div>
+  <h1>
+   Ваш Адмін
+  </h1>
+  <p>
+   Цифрові технології для бізнесу. Квитки на події. Клуб для тих, хто любить мистецтво.
+  </p>
+ </section>
+ <section aria-label="Напрями Ваш Адмін" class="va-entry-cards">
+  <a class="va-entry-card va-entry-tech" href="/platform/functional-map.html">
+   <div class="va-entry-visual">
+    <svg aria-hidden="true" viewBox="0 0 160 132">
+     <rect height="57" rx="5" width="76" x="42" y="35">
+     </rect>
+     <path d="M50 45H110M70 104H90M80 92V104M57 83H103M56 73L68 61L80 70L100 51M94 51H100V58M22 24H42V35M118 35V24H138M22 106H42V92M118 92V106H138">
+     </path>
+     <circle cx="16" cy="24" r="6">
+     </circle>
+     <circle cx="144" cy="24" r="6">
+     </circle>
+     <circle cx="16" cy="106" r="6">
+     </circle>
+     <circle cx="144" cy="106" r="6">
+     </circle>
+     <path d="M80 12V24M80 108V120">
+     </path>
+     <circle cx="80" cy="8" r="4">
+     </circle>
+     <circle cx="80" cy="124" r="4">
+     </circle>
+    </svg>
+   </div>
+   <div class="va-entry-content">
+    <span class="va-entry-kicker">
+     Для бізнесу
+    </span>
+    <h2>
+     Технології
+    </h2>
+    <p>
+     Цифрові рішення для продажів, маркетингу, роботи з клієнтами та управління бізнес-процесами.
+    </p>
+    <div class="va-entry-cta">
+     Переглянути систему
+     <span aria-hidden="true">
+      →
+     </span>
+    </div>
+   </div>
+  </a>
+  <a class="va-entry-card va-entry-ticket" href="/afisha">
+   <div class="va-entry-visual">
+    <svg aria-hidden="true" viewBox="0 0 160 132">
+     <g transform="rotate(-13 80 66)">
+      <path d="M19 39H141V55Q125 55 125 66Q125 77 141 77V93H19V77Q35 77 35 66Q35 55 19 55Z">
+      </path>
+      <path d="M105 40V48M105 55V62M105 69V76M105 83V92M47 57H87M47 66H76M47 75H87">
+      </path>
+      <path d="M113 55H118M113 78H118">
+      </path>
+     </g>
+     <path d="M28 20L38 28M24 35H14M134 105L143 113M132 118V125">
+     </path>
+    </svg>
+   </div>
+   <div class="va-entry-content">
+    <span class="va-entry-kicker">
+     Для глядачів
+    </span>
+    <h2>
+     Квитковий сервіс
+    </h2>
+    <p>
+     Афіша подій, вибір місць, онлайн-оплата та електронні квитки.
+    </p>
+    <div class="va-entry-cta">
+     Перейти до афіші
+     <span aria-hidden="true">
+      →
+     </span>
+    </div>
+   </div>
+  </a>
+  <a class="va-entry-card va-entry-club" href="/club/">
+   <div class="va-entry-visual">
+    <svg aria-hidden="true" viewBox="0 0 160 132">
+     <path d="M12 15Q80 3 148 15V111M12 15V111M12 15Q33 48 27 96L12 111M148 15Q127 48 133 96L148 111M20 111H140">
+     </path>
+     <g transform="rotate(-12 63 54)">
+      <path d="M38 32Q62 40 86 32L82 57Q74 79 62 79Q50 78 42 57Z">
+      </path>
+      <path d="M46 45Q51 41 56 45M66 45Q72 41 77 45M50 57Q62 72 75 57">
+      </path>
+     </g>
+     <g transform="rotate(13 105 62)">
+      <path d="M84 43Q105 50 126 43L123 66Q114 86 105 86Q95 85 88 66Z">
+      </path>
+      <path d="M92 55Q97 51 101 55M109 55Q114 51 119 55M96 72Q105 61 114 72">
+      </path>
+     </g>
+     <path d="M49 100Q64 93 80 105Q96 93 111 100M80 105V110">
+     </path>
+    </svg>
+   </div>
+   <div class="va-entry-content">
+    <span class="va-entry-kicker">
+     Для однодумців
+    </span>
+    <h2>
+     Тематичний клуб «Ваш Адмін»
+    </h2>
+    <p>
+     Театр. Музика. Події. Спілкування. Культурний журнал, клубні привілеї та нові знайомства.
+    </p>
+    <div class="va-entry-cta">
+     Завітати до Клубу
+     <span aria-hidden="true">
+      →
+     </span>
+    </div>
+   </div>
+  </a>
+ </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/scripts/include.js"></script>
+</body>
+</html>
