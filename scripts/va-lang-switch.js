@@ -1,5 +1,5 @@
 (function(){
- const pages=new Set(['','index.html','contacts.html','about.html','platform/index.html','platform/ticket-core.html','platform/gateway.html','platform/branding.html','platform/content-studio.html','platform/marketing.html','platform/director.html','platform/recovery.html','platform/messages.html','platform/offline-cash.html','platform/demo.html','platform/implementation.html','platform/modes.html','platform/platforms.html']);
+ const pages=new Set(['','index.html','contacts.html','about.html','platform/index.html','platform/functional-map.html','platform/ticket-core.html','platform/gateway.html','platform/branding.html','platform/content-studio.html','platform/marketing.html','platform/director.html','platform/recovery.html','platform/messages.html','platform/offline-cash.html','platform/demo.html','platform/implementation.html','platform/modes.html','platform/platforms.html']);
  let pathname=decodeURIComponent(location.pathname).replace(/^\/+/, '');
  let current=(pathname.startsWith('en/')?'en':pathname.startsWith('ru/')?'ru':'ua');
  let sub=current==='ua'?pathname:pathname.slice(3); if(sub===''||sub.endsWith('/'))sub+='index.html';
